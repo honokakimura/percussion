@@ -5,6 +5,7 @@ import { useStore } from "@/store/useStore";
 import { GenerateView } from "@/components/views/GenerateView";
 import { SongsManageView } from "@/components/views/SongsManageView";
 import { InstrumentsManageView } from "@/components/views/InstrumentsManageView";
+import { BackupCard } from "@/components/views/BackupCard";
 import { ToastContainer, useToast } from "@/components/ui/Toast";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -65,6 +66,7 @@ export default function HomePage() {
               </TabsContent>
               <TabsContent value="instruments">
                 <InstrumentsManageView showToast={showToast} />
+                <BackupCard showToast={showToast} />
               </TabsContent>
             </>
           )}
