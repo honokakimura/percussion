@@ -17,6 +17,7 @@ export interface Song {
   id: string;
   name: string;
   instruments: Partial<Record<InstrumentCategory, string[]>>;
+  archived: boolean;
 }
 
 export interface DependencyRule {

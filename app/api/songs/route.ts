@@ -10,10 +10,11 @@ export async function GET() {
             orderBy: { createdAt: "asc" },
         });
         const result: Song[] = songs.map(
-            (s: { id: string; name: string; instruments: Song["instruments"] | unknown }) => ({
+            (s: { id: string; name: string; instruments: Song["instruments"] | unknown; archivedAt: Date | null }) => ({
                 id: s.id,
                 name: s.name,
                 instruments: s.instruments as Song["instruments"],
+                archived: s.archivedAt !== null,
             })
         );
         return NextResponse.json(result);
@@ -36,7 +37,7 @@ export async function POST(req: NextRequest) {
         const song = await prisma.song.create({
             data: { name: name.trim(), instruments: instruments ?? {} },
         });
-        return NextResponse.json({ id: song.id, name: song.name, instruments: song.instruments }, { status: 201 });
+        return NextResponse.json({ id: song.id, name: song.name, instruments: song.instruments, archived: false }, { status: 201 });
     } catch (e) {
         console.error(e);
         return NextResponse.json({ error: "Failed to create song" }, { status: 500 });

@@ -8,7 +8,8 @@ export interface BackupFile {
     app: "percussion";
     version: number;
     exportedAt: string;
-    songs: Pick<Song, "id" | "name" | "instruments" | "createdAt">[];
+    // archivedAt はアーカイブ機能より前のバックアップには無い
+    songs: (Pick<Song, "id" | "name" | "instruments" | "createdAt"> & Partial<Pick<Song, "archivedAt">>)[];
     instruments: Instrument[];
     dependencies: InstrumentDependency[];
 }

@@ -13,7 +13,7 @@ interface GenerateViewProps {
 
 export function GenerateView({ showToast }: GenerateViewProps) {
     const { songs, categories, alwaysCarryInstruments } = useStore();
-    const songsList = useMemo(() => (Array.isArray(songs) ? songs : []), [songs]);
+    const songsList = useMemo(() => (Array.isArray(songs) ? songs.filter((s) => !s.archived) : []), [songs]);
     const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
     const [tempOverrides, setTempOverrides] = useState<Record<string, boolean>>({});
     const [includeAlwaysCarry, setIncludeAlwaysCarry] = useState(true);
