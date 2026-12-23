@@ -7,7 +7,7 @@
 ## 受け取るもの
 
 - このリポジトリ: https://github.com/honokakimura/percussion
-- 最新のバックアップファイル `percussion-backup-日付.json`（部の共有フォルダにあります）
+- 最新のバックアップファイル `percussion-backup-日付.json`（部のSlackにあります）
 
 バックアップが古いときは、今のサイトの「楽器の管理」の一番下からダウンロードし直してください。
 

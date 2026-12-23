@@ -44,7 +44,7 @@ export function BackupCard({ showToast }: BackupCardProps) {
             <CardHeader>
                 <CardTitle>バックアップ</CardTitle>
                 <CardDescription>
-                    曲・楽器・連動ルール・常時運搬セットを1つのファイルに保存します。年に1回、部の共有フォルダに保存してください。
+                    曲・楽器・連動ルール・常時運搬セットを1つのファイルに保存します。年に1回、部のSlackに送ってください。
                 </CardDescription>
             </CardHeader>
             <CardContent>
