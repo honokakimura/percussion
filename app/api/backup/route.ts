@@ -9,7 +9,7 @@ export async function GET() {
     try {
         const [songs, instruments, dependencies] = await prisma.$transaction([
             prisma.song.findMany({
-                select: { id: true, name: true, instruments: true, createdAt: true },
+                select: { id: true, name: true, instruments: true, createdAt: true, archivedAt: true },
                 orderBy: { createdAt: "asc" },
             }),
             prisma.instrument.findMany({ orderBy: [{ category: "asc" }, { order: "asc" }] }),

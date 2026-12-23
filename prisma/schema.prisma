@@ -15,6 +15,7 @@ model Song {
   instruments Json
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+  archivedAt  DateTime? // 値があればアーカイブ済み
 }
 
 model Instrument {

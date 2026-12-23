@@ -15,6 +15,7 @@ interface StoreState {
     // Songs
     addSong: (name: string, instruments: Song["instruments"]) => Promise<void>;
     updateSong: (id: string, name: string, instruments: Song["instruments"]) => Promise<void>;
+    setSongArchived: (id: string, archived: boolean) => Promise<void>;
     deleteSong: (id: string) => Promise<void>;
     updateAlwaysCarryInstruments: (instruments: Song["instruments"]) => Promise<void>;
 
@@ -102,6 +103,17 @@ export const useStore = create<StoreState>((set) => ({
             method: "PUT",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ name, instruments }),
+        });
+        if (!res.ok) throw new Error((await res.json()).error);
+        const updated: Song = await res.json();
+        set((s) => ({ songs: s.songs.map((song) => (song.id === id ? updated : song)) }));
+    },
+
+    setSongArchived: async (id, archived) => {
+        const res = await fetch(`/api/songs/${id}`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ archived }),
         });
         if (!res.ok) throw new Error((await res.json()).error);
         const updated: Song = await res.json();
